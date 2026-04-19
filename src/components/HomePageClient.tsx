@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { SurahCard } from "@/components/SurahCard";
+import { useSettings } from "@/context/SettingsContext";
 import type { Surah } from "@/lib/quran";
 
 interface HomePageClientProps {
@@ -10,6 +11,7 @@ interface HomePageClientProps {
 
 export function HomePageClient({ surahs }: HomePageClientProps) {
   const [filter, setFilter] = useState("");
+  const { settings } = useSettings();
 
   const filtered = useMemo(() => {
     if (!filter.trim()) return surahs;
@@ -28,7 +30,7 @@ export function HomePageClient({ surahs }: HomePageClientProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <div className="text-center mb-10 sm:mb-14">
         <div className="inline-block mb-4">
-          <p className="font-amiri text-4xl sm:text-5xl text-ink-900 leading-loose" dir="rtl">
+          <p className={`${settings.arabicFont === "noto" ? "font-noto" : "font-amiri"} text-4xl sm:text-5xl text-ink-900 leading-loose`} dir="rtl">
             بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
           </p>
         </div>
@@ -78,7 +80,7 @@ export function HomePageClient({ surahs }: HomePageClientProps) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {filtered.map((surah, index) => (
-          <SurahCard key={surah.number} surah={surah} index={index} />
+          <SurahCard key={surah.number} surah={surah} index={index} arabicFont={settings.arabicFont} />
         ))}
       </div>
 

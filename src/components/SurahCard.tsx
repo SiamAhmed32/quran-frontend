@@ -1,12 +1,14 @@
 import Link from "next/link";
+import type { ArabicFont } from "@/context/SettingsContext";
 import type { Surah } from "@/lib/quran";
 
 interface SurahCardProps {
   surah: Surah;
   index: number;
+  arabicFont: ArabicFont;
 }
 
-export function SurahCard({ surah, index }: SurahCardProps) {
+export function SurahCard({ surah, index, arabicFont }: SurahCardProps) {
   return (
     <Link href={`/surah/${surah.number}`}>
       <div
@@ -41,7 +43,10 @@ export function SurahCard({ surah, index }: SurahCardProps) {
 
           {/* Arabic name */}
           <div className="text-right flex-shrink-0">
-            <p className="font-amiri text-xl sm:text-2xl text-ink-800 group-hover:text-gold-600 transition-colors leading-none" dir="rtl">
+            <p
+              className={`${arabicFont === "noto" ? "font-noto" : "font-amiri"} text-xl sm:text-2xl text-ink-800 group-hover:text-gold-600 transition-colors leading-none`}
+              dir="rtl"
+            >
               {surah.nameArabic}
             </p>
           </div>
