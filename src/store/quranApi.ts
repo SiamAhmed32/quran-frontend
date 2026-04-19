@@ -1,8 +1,6 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { Ayah, Surah } from "@/lib/quran";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-
 export interface SearchResult {
   surahNumber: number;
   surahNameEnglish: string;
@@ -23,7 +21,7 @@ export interface SearchResponse {
 
 export const quranApi = createApi({
   reducerPath: "quranApi",
-  baseQuery: fetchBaseQuery({ baseUrl: API_URL }),
+  baseQuery: fetchBaseQuery({ baseUrl: "" }),
   endpoints: (builder) => ({
     getSurahs: builder.query<{ success: boolean; data: Surah[] }, void>({
       query: () => "/api/surahs",
