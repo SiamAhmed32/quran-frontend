@@ -16,6 +16,16 @@ export interface Ayah {
 
 const BASE_URL = "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1";
 
+function getVerseCount(verses: unknown): number {
+  if (typeof verses === "number") return verses;
+  if (Array.isArray(verses)) return verses.length;
+  if (typeof verses === "string") {
+    const parsed = Number.parseInt(verses, 10);
+    return Number.isNaN(parsed) ? 0 : parsed;
+  }
+  return 0;
+}
+
 export async function getAllSurahs(): Promise<Surah[]> {
   const response = await fetch(`${BASE_URL}/info.json`, {
     cache: "force-cache",
@@ -33,14 +43,14 @@ export async function getAllSurahs(): Promise<Surah[]> {
     englishname: string;
     arabicname: string;
     revelation: string;
-    verses: unknown[];
+    verses: unknown;
   }) => ({
     number: chapter.chapter,
     nameTransliteration: chapter.name,
     nameEnglish: chapter.englishname,
     nameArabic: chapter.arabicname,
     revelationType: chapter.revelation,
-    versesCount: chapter.verses.length,
+    versesCount: getVerseCount(chapter.verses),
   }));
 }
 
