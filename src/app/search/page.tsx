@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import Link from "next/link";
 import { useSearchAyahsQuery, SearchResult } from "@/store/quranApi";
 import { useSettings } from "@/context/SettingsContext";
@@ -11,6 +11,13 @@ export default function SearchPage() {
   const [page, setPage] = useState(1);
   const { settings } = useSettings();
 
+  useEffect(() => {
+    if (inputValue.trim().length === 0 && query) {
+      setQuery("");
+      setPage(1);
+    }
+  }, [inputValue, query]);
+
   const { data, isLoading, isFetching, isError } = useSearchAyahsQuery(
     { q: query, page, limit: 20 },
     { skip: query.length < 2 }
@@ -18,7 +25,15 @@ export default function SearchPage() {
 
   const handleSearch = useCallback(() => {
     const trimmed = inputValue.trim();
+
+    if (trimmed.length === 0) {
+      setQuery("");
+      setPage(1);
+      return;
+    }
+
     if (trimmed.length < 2) return;
+
     setQuery(trimmed);
     setPage(1);
   }, [inputValue]);
@@ -57,7 +72,15 @@ export default function SearchPage() {
             type="text"
             placeholder="Search by English translation... e.g. mercy, paradise"
             value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
+            onChange={(e) => {
+              const nextValue = e.target.value;
+              setInputValue(nextValue);
+
+              if (nextValue.trim().length === 0) {
+                setQuery("");
+                setPage(1);
+              }
+            }}
             onKeyDown={handleKeyDown}
             className="w-full pl-11 pr-10 py-3.5 rounded-xl border border-gold-400/25 bg-white text-ink-900 font-lato text-sm placeholder:text-ink-400 focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-400/20 transition-all"
           />
@@ -66,6 +89,7 @@ export default function SearchPage() {
               onClick={() => {
                 setInputValue("");
                 setQuery("");
+                setPage(1);
               }}
               className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 transition-colors cursor-pointer"
               aria-label="Clear search"
@@ -78,7 +102,7 @@ export default function SearchPage() {
         </div>
         <button
           onClick={handleSearch}
-          disabled={inputValue.trim().length < 2}
+          disabled={inputValue.trim().length === 1}
           className="px-6 py-3.5 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-white font-lato font-semibold text-sm hover:from-gold-500 hover:to-gold-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg cursor-pointer"
         >
           Search
