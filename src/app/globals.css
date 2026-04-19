@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-cormorant: var(--font-cormorant);
+  --font-lato: var(--font-lato);
+  --font-amiri: var(--font-amiri);
+  --font-noto: var(--font-noto);
+
+  --color-parchment-50: #fcfaf2;
+  --color-parchment-100: #f7f3e4;
+  --color-gold-400: #d4b86a;
+  --color-gold-500: #c9a84c;
+  --color-gold-600: #a68426;
+  --color-ink-300: #94a3b8;
+  --color-ink-400: #64748b;
+  --color-ink-500: #475569;
+  --color-ink-600: #334155;
+  --color-ink-700: #1e293b;
+  --color-ink-800: #0f172a;
+  --color-ink-900: #020617;
+
+  --animate-fade-in-up: fade-in-up 0.5s ease-out;
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  --background: #fcfaf2;
+  --foreground: #020617;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.font-cormorant { font-family: var(--font-cormorant); }
+.font-lato { font-family: var(--font-lato); }
+.font-amiri { font-family: var(--font-amiri); }
+.font-noto { font-family: var(--font-noto); }
+
+.arabic-text {
+  line-height: 1.8;
+  word-spacing: 4px;
+}
+
+/* Skeleton animation */
+.skeleton {
+  @apply bg-gold-400/10 animate-pulse;
+}
+
+/* Sidebar overlay transitions */
+.sidebar-overlay {
+  animation: fade-in 0.3s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+mark {
+  @apply bg-gold-400/30 text-ink-900 px-0.5 rounded;
+}
