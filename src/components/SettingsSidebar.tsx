@@ -7,7 +7,6 @@ export function SettingsSidebar() {
 
   return (
     <>
-      {/* Overlay */}
       {isOpen && (
         <div
           className="fixed inset-0 z-50 bg-ink-900/30 sidebar-overlay"
@@ -15,32 +14,29 @@ export function SettingsSidebar() {
         />
       )}
 
-      {/* Sidebar panel */}
       <aside
-        className={`fixed top-0 right-0 z-50 h-full w-80 max-w-[90vw] bg-parchment-50 shadow-2xl border-l border-gold-400/25 flex flex-col transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 z-50 h-full w-80 max-w-[90vw] bg-parchment-50 shadow-[0_12px_40px_rgba(2,6,23,0.18)] border-l border-gold-400/25 flex flex-col transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gold-400/20 bg-gradient-to-r from-parchment-100 to-parchment-50">
+        <div className="flex items-start justify-between px-6 py-5 border-b border-gold-400/20 bg-gradient-to-r from-parchment-100 to-parchment-50">
           <div>
             <h2 className="font-cormorant font-semibold text-xl text-ink-900">Settings</h2>
             <p className="text-xs text-ink-400 font-lato mt-0.5">Personalise your reading experience</p>
+            <p className="text-[11px] text-gold-600 font-lato mt-2">Changes save automatically</p>
           </div>
           <button
             onClick={closeSidebar}
-            className="p-2 rounded-lg hover:bg-gold-400/15 transition-colors text-ink-600"
+            className="p-2 rounded-lg hover:bg-gold-400/15 transition-colors text-ink-600 -mr-2 cursor-pointer"
+            aria-label="Close settings"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 6 6 18M6 6l12 12"/>
+              <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        {/* Content */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 space-y-8">
-
-          {/* Arabic Font Selection */}
+        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-7">
           <section>
             <SectionLabel icon="✦" label="Arabic Font" />
             <div className="space-y-3 mt-3">
@@ -65,31 +61,27 @@ export function SettingsSidebar() {
             </div>
           </section>
 
-          {/* Arabic Font Size */}
           <section>
-            <SectionLabel icon="أ" label="Arabic Font Size" />
+            <SectionLabel icon="ا" label="Arabic Font Size" />
             <div className="mt-3">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs text-ink-400 font-lato">Size</span>
-                <span className="text-sm font-cormorant font-semibold text-gold-600">
+                <span className="min-w-12 text-right text-sm font-cormorant font-semibold text-gold-600">
                   {settings.arabicFontSize}px
                 </span>
               </div>
-              <input
-                type="range"
+              <RangeSlider
                 min={20}
                 max={48}
                 step={2}
                 value={settings.arabicFontSize}
-                onChange={(e) => updateSettings({ arabicFontSize: Number(e.target.value) })}
-                className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-gold-500"
+                onChange={(value) => updateSettings({ arabicFontSize: value })}
               />
               <div className="flex justify-between text-xs text-ink-400 font-lato mt-1">
                 <span>Small</span>
                 <span>Large</span>
               </div>
-              {/* Preview */}
-              <div className="mt-3 p-3 bg-parchment-100 rounded-lg border border-gold-400/15 text-right">
+              <div className="mt-3 p-3 bg-parchment-100 rounded-xl border border-gold-400/15 text-right">
                 <span
                   className={`arabic-text ${settings.arabicFont === "noto" ? "font-noto" : "font-amiri"} text-ink-900`}
                   style={{ fontSize: settings.arabicFontSize }}
@@ -100,31 +92,27 @@ export function SettingsSidebar() {
             </div>
           </section>
 
-          {/* Translation Font Size */}
           <section>
             <SectionLabel icon="A" label="Translation Font Size" />
             <div className="mt-3">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs text-ink-400 font-lato">Size</span>
-                <span className="text-sm font-cormorant font-semibold text-gold-600">
+                <span className="min-w-12 text-right text-sm font-cormorant font-semibold text-gold-600">
                   {settings.translationFontSize}px
                 </span>
               </div>
-              <input
-                type="range"
+              <RangeSlider
                 min={12}
                 max={24}
                 step={1}
                 value={settings.translationFontSize}
-                onChange={(e) => updateSettings({ translationFontSize: Number(e.target.value) })}
-                className="w-full h-2 rounded-lg appearance-none cursor-pointer accent-gold-500"
+                onChange={(value) => updateSettings({ translationFontSize: value })}
               />
               <div className="flex justify-between text-xs text-ink-400 font-lato mt-1">
                 <span>Small</span>
                 <span>Large</span>
               </div>
-              {/* Preview */}
-              <div className="mt-3 p-3 bg-parchment-100 rounded-lg border border-gold-400/15">
+              <div className="mt-3 p-3 bg-parchment-100 rounded-xl border border-gold-400/15">
                 <span
                   className="text-ink-700 font-lato"
                   style={{ fontSize: settings.translationFontSize }}
@@ -135,8 +123,7 @@ export function SettingsSidebar() {
             </div>
           </section>
 
-          {/* Reset */}
-          <section className="pt-2 border-t border-gold-400/15">
+          <section className="pt-1 border-t border-gold-400/15">
             <button
               onClick={() =>
                 updateSettings({
@@ -145,18 +132,11 @@ export function SettingsSidebar() {
                   translationFontSize: 16,
                 })
               }
-              className="w-full py-2.5 px-4 rounded-lg border border-gold-400/30 text-sm font-lato text-ink-600 hover:bg-gold-400/10 hover:border-gold-400/50 transition-all"
+              className="w-full py-2.5 px-4 rounded-xl border border-gold-400/30 text-sm font-lato text-ink-600 hover:bg-gold-400/10 hover:border-gold-400/50 transition-all cursor-pointer"
             >
               Reset to Defaults
             </button>
           </section>
-        </div>
-
-        {/* Footer */}
-        <div className="px-6 py-4 border-t border-gold-400/15 bg-parchment-100/50">
-          <p className="text-xs text-ink-400 font-lato text-center">
-            Settings are saved automatically
-          </p>
         </div>
       </aside>
     </>
@@ -189,9 +169,9 @@ function FontOption({
   return (
     <button
       onClick={() => onSelect(value)}
-      className={`w-full text-left p-3.5 rounded-xl border transition-all ${
+      className={`w-full text-left p-3.5 rounded-xl border transition-all cursor-pointer ${
         selected
-          ? "border-gold-500 bg-gold-400/10 shadow-sm"
+          ? "border-gold-500 bg-gold-400/10 shadow-sm ring-1 ring-gold-400/30"
           : "border-gold-400/20 hover:border-gold-400/40 hover:bg-parchment-100"
       }`}
     >
@@ -207,7 +187,7 @@ function FontOption({
         >
           {selected && (
             <svg width="10" height="10" viewBox="0 0 10 10" fill="white">
-              <path d="M2 5l2.5 2.5L8 3" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+              <path d="M2 5l2.5 2.5L8 3" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
             </svg>
           )}
         </div>
@@ -220,5 +200,36 @@ function FontOption({
         {preview}
       </p>
     </button>
+  );
+}
+
+function RangeSlider({
+  min,
+  max,
+  step,
+  value,
+  onChange,
+}: {
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  onChange: (value: number) => void;
+}) {
+  const percentage = ((value - min) / (max - min)) * 100;
+
+  return (
+    <input
+      type="range"
+      min={min}
+      max={max}
+      step={step}
+      value={value}
+      onChange={(e) => onChange(Number(e.target.value))}
+      className="setting-slider w-full"
+      style={{
+        background: `linear-gradient(to right, #c9a84c 0%, #c9a84c ${percentage}%, rgba(201,168,76,0.16) ${percentage}%, rgba(201,168,76,0.16) 100%)`,
+      }}
+    />
   );
 }

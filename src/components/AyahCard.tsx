@@ -1,7 +1,7 @@
 "use client";
 
-import { Ayah } from "@/store/quranApi";
 import { useSettings } from "@/context/SettingsContext";
+import type { Ayah } from "@/lib/quran";
 
 interface AyahCardProps {
   ayah: Ayah;

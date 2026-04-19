@@ -31,7 +31,7 @@ const notoNaskh = Noto_Naskh_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Al-Quran — The Noble Quran",
+  title: "Al-Quran - The Noble Quran",
   description: "Read and explore the Holy Quran with Arabic text and English translation",
 };
 

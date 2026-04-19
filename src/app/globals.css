@@ -71,3 +71,44 @@ body {
 mark {
   @apply bg-gold-400/30 text-ink-900 px-0.5 rounded;
 }
+
+.setting-slider {
+  height: 8px;
+  border-radius: 9999px;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.setting-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.setting-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #c9a84c;
+  border: 2px solid #fcfaf2;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, 0.16);
+  margin-top: -6px;
+}
+
+.setting-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(201, 168, 76, 0.16);
+}
+
+.setting-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #c9a84c;
+  border: 2px solid #fcfaf2;
+  box-shadow: 0 2px 8px rgba(2, 6, 23, 0.16);
+}

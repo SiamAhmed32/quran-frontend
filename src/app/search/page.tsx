@@ -11,7 +11,7 @@ export default function SearchPage() {
   const [page, setPage] = useState(1);
   const { settings } = useSettings();
 
-  const { data, isLoading, isFetching } = useSearchAyahsQuery(
+  const { data, isLoading, isFetching, isError } = useSearchAyahsQuery(
     { q: query, page, limit: 20 },
     { skip: query.length < 2 }
   );
@@ -36,8 +36,6 @@ export default function SearchPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-
-      {/* Header */}
       <div className="mb-8">
         <h1 className="font-cormorant font-semibold text-3xl sm:text-4xl text-ink-900 mb-2">
           Search the Quran
@@ -47,17 +45,17 @@ export default function SearchPage() {
         </p>
       </div>
 
-      {/* Search box */}
       <div className="flex gap-3 mb-8">
         <div className="relative flex-1">
           <span className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-400">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
             </svg>
           </span>
           <input
             type="text"
-            placeholder="Search by English translation… e.g. mercy, paradise"
+            placeholder="Search by English translation... e.g. mercy, paradise"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
@@ -65,11 +63,15 @@ export default function SearchPage() {
           />
           {inputValue && (
             <button
-              onClick={() => { setInputValue(""); setQuery(""); }}
-              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 transition-colors"
+              onClick={() => {
+                setInputValue("");
+                setQuery("");
+              }}
+              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-400 hover:text-ink-600 transition-colors cursor-pointer"
+              aria-label="Clear search"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M18 6 6 18M6 6l12 12"/>
+                <path d="M18 6 6 18M6 6l12 12" />
               </svg>
             </button>
           )}
@@ -77,44 +79,47 @@ export default function SearchPage() {
         <button
           onClick={handleSearch}
           disabled={inputValue.trim().length < 2}
-          className="px-6 py-3.5 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-white font-lato font-semibold text-sm hover:from-gold-500 hover:to-gold-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg"
+          className="px-6 py-3.5 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-white font-lato font-semibold text-sm hover:from-gold-500 hover:to-gold-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg cursor-pointer"
         >
           Search
         </button>
       </div>
 
-      {/* Quick suggestions */}
       {!query && (
         <div className="mb-10">
           <p className="text-xs text-ink-400 font-lato uppercase tracking-wider mb-3">Try searching for</p>
           <div className="flex flex-wrap gap-2">
-            {["mercy", "paradise", "guidance", "prayer", "patience", "grateful", "forgiveness", "light"].map((s) => (
+            {["mercy", "paradise", "guidance", "prayer", "patience", "grateful", "forgiveness", "light"].map((suggestion) => (
               <button
-                key={s}
-                onClick={() => { setInputValue(s); setQuery(s); setPage(1); }}
-                className="px-3 py-1.5 rounded-full border border-gold-400/25 bg-white text-sm font-lato text-ink-600 hover:border-gold-400/50 hover:bg-gold-400/5 hover:text-gold-600 transition-all"
+                key={suggestion}
+                onClick={() => {
+                  setInputValue(suggestion);
+                  setQuery(suggestion);
+                  setPage(1);
+                }}
+                className="px-3 py-1.5 rounded-full border border-gold-400/25 bg-white text-sm font-lato text-ink-600 hover:border-gold-400/50 hover:bg-gold-400/5 hover:text-gold-600 transition-all cursor-pointer"
               >
-                {s}
+                {suggestion}
               </button>
             ))}
           </div>
         </div>
       )}
 
-      {/* Results count */}
       {data && query && (
         <div className="flex items-center justify-between mb-5">
           <p className="text-sm font-lato text-ink-600">
             <span className="font-semibold text-gold-600">{data.total}</span> ayah{data.total !== 1 ? "s" : ""} found for{" "}
             <span className="font-semibold">"{data.query}"</span>
           </p>
-          <p className="text-xs text-ink-400 font-lato">
-            Page {data.page} of {data.totalPages}
-          </p>
+          {data.total > 0 && (
+            <p className="text-xs text-ink-400 font-lato">
+              Page {data.page} of {data.totalPages}
+            </p>
+          )}
         </div>
       )}
 
-      {/* Loading */}
       {loading && (
         <div className="space-y-3">
           {Array.from({ length: 5 }).map((_, i) => (
@@ -130,14 +135,12 @@ export default function SearchPage() {
         </div>
       )}
 
-      {/* Error from data */}
-      {data && !data.success && (
+      {((data && !data.success) || (isError && query)) && (
         <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-center">
           <p className="text-red-600 font-lato text-sm">Search failed. Please try again.</p>
         </div>
       )}
 
-      {/* Results */}
       {!loading && data?.data && data.data.length > 0 && (
         <div className="space-y-3">
           {data.data.map((result, i) => (
@@ -151,7 +154,6 @@ export default function SearchPage() {
         </div>
       )}
 
-      {/* No results */}
       {!loading && query && data?.total === 0 && (
         <div className="text-center py-16">
           <p className="font-cormorant text-2xl text-ink-400 mb-2">No results found</p>
@@ -159,7 +161,6 @@ export default function SearchPage() {
         </div>
       )}
 
-      {/* Pagination */}
       {data && data.totalPages > 1 && (
         <div className="flex items-center justify-center gap-2 mt-10">
           <PageButton
@@ -173,7 +174,7 @@ export default function SearchPage() {
               <button
                 key={p}
                 onClick={() => handlePageChange(p)}
-                className={`w-9 h-9 rounded-lg text-sm font-lato font-medium transition-all ${
+                className={`w-9 h-9 rounded-lg text-sm font-lato font-medium transition-all cursor-pointer ${
                   p === page
                     ? "bg-gold-500 text-white shadow-md"
                     : "bg-white border border-gold-400/20 text-ink-600 hover:border-gold-400/50 hover:bg-gold-400/5"
@@ -202,11 +203,14 @@ function SearchResultCard({
   translationFontSize: number;
 }) {
   const highlighted = highlightText(result.translation, query);
+  const verseLabel =
+    typeof result.verseNumber === "string"
+      ? result.verseNumber.split(":")[1] || result.verseNumber
+      : String(result.verseNumber);
 
   return (
     <Link href={`/surah/${result.surahNumber}`}>
       <div className="bg-white rounded-xl p-4 sm:p-5 border border-gold-400/15 hover:border-gold-400/45 hover:shadow-md transition-all cursor-pointer group">
-        {/* Meta */}
         <div className="flex items-center gap-2 flex-wrap mb-3">
           <span className="text-xs font-lato font-semibold text-gold-600 bg-gold-400/10 px-2.5 py-1 rounded-full">
             Surah {result.surahNumber}
@@ -215,7 +219,7 @@ function SearchResultCard({
             {result.surahNameEnglish}
           </span>
           <span className="text-xs font-lato text-ink-400">
-            Verse {result.verseNumber?.split(":")[1] || result.verseNumber}
+            Verse {verseLabel}
           </span>
           {result.surahNameArabic && (
             <span className="font-amiri text-base text-ink-600 ml-auto" dir="rtl">
@@ -224,7 +228,6 @@ function SearchResultCard({
           )}
         </div>
 
-        {/* Translation with highlight */}
         <p
           className="text-ink-700 font-lato leading-relaxed group-hover:text-ink-900 transition-colors"
           style={{ fontSize: translationFontSize }}
@@ -244,7 +247,7 @@ function PageButton({ label, disabled, onClick }: { label: string; disabled: boo
     <button
       onClick={onClick}
       disabled={disabled}
-      className="px-4 py-2 rounded-lg border border-gold-400/20 bg-white text-sm font-lato text-ink-600 hover:border-gold-400/50 hover:bg-gold-400/5 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+      className="px-4 py-2 rounded-lg border border-gold-400/20 bg-white text-sm font-lato text-ink-600 hover:border-gold-400/50 hover:bg-gold-400/5 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
     >
       {label}
     </button>

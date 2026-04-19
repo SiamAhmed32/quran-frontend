@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Surah } from "@/store/quranApi";
+import type { Surah } from "@/lib/quran";
 
 interface SurahCardProps {
   surah: Surah;
